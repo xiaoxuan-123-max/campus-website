@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="校园失物招领：发布寻物启事与招领启事，按状态筛选、留言提供线索。">
+  <meta name="theme-color" content="#2E6FB7">
+  <title>互动交流 · 失物招领 | 校园综合网站</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="lost-found">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="校园综合网站 · 返回首页">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2L12 4.5l9.5 4.7L12 13.9 2.5 9.2z"/><path d="M6.6 11.3v4.4c0 1.6 2.5 3 5.4 3s5.4-1.4 5.4-3v-4.4"/><path d="M21.5 9.2v5.2"/></svg></span>
+      <span class="brand__text"><strong>校园综合网站</strong><small>CAMPUS PORTAL</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="打开主导航" aria-expanded="false" aria-controls="primaryNav"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a class="nav-link" data-nav="home" href="index.html">首页</a></li>
+        <li><a class="nav-link" data-nav="news" href="news.html">新闻资讯</a></li>
+        <li><a class="nav-link" data-nav="clubs" href="clubs.html">社团风采</a></li>
+        <li><a class="nav-link" data-nav="lost-found" href="lost-found.html" aria-current="page">失物招领</a></li>
+        <li><a class="nav-link" data-nav="students" href="students.html">学生信息管理</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="index.html">首页</a><span class="breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">互动交流 · 失物招领</span></nav>
+      <h1>互动交流 · 失物招领</h1>
+      <p>发布校园失物与招领信息，用一条留言提供线索，让每一件遗失的物品早日回到主人身边。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="lost-layout">
+        <aside class="panel lost-form-panel" aria-labelledby="lostFormTitle">
+          <div class="panel__head"><h2 id="lostFormTitle">发布失物 / 招领</h2><span class="demo-pill">本地演示</span></div>
+          <form id="lostForm" class="lost-form" novalidate>
+            <div class="form-field">
+              <span class="form-label" id="lostTypeLabel">信息类型 <span class="req" aria-hidden="true">*</span></span>
+              <div class="segmented" role="radiogroup" aria-labelledby="lostTypeLabel">
+                <label><input type="radio" name="type" value="lost" checked><span>寻物启事</span></label>
+                <label><input type="radio" name="type" value="found"><span>招领启事</span></label>
+              </div>
+              <p class="field-error" data-error-for="type" aria-live="polite"></p>
+            </div>
+        <div class="form-field">
+          <label class="form-label" for="lostTitle">标题 <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="lostTitle" name="title" type="text" maxlength="40" placeholder="一句话说明物品与特征" autocomplete="off">
+          <p class="field-error" data-error-for="title" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lostDescription">详细描述 <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="lostDescription" name="description" maxlength="300" rows="3" placeholder="补充颜色、品牌、丢失 / 拾获经过等线索…"></textarea>
+          <p class="field-error" data-error-for="description" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lostLocation">丢失 / 拾获地点 <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="lostLocation" name="location" type="text" maxlength="40" placeholder="如：图书馆三楼自习区" autocomplete="off">
+          <p class="field-error" data-error-for="location" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lostOccurredAt">时间 <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="lostOccurredAt" name="occurredAt" type="datetime-local">
+          <p class="field-error" data-error-for="occurredAt" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lostContact">联系电话 <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="lostContact" name="contact" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="off">
+          <p class="field-error" data-error-for="contact" aria-live="polite"></p>
+        </div>
+            <button class="btn btn--primary btn--block" type="submit">发布信息</button>
+            <p class="form-note">提交后即时出现在失物招领信息列表 · 数据仅保存在本机浏览器</p>
+          </form>
+        </aside>
+        <section class="lost-feed" aria-labelledby="lostFeedTitle">
+          <div class="feed-head"><h2 id="lostFeedTitle">失物招领信息</h2><span class="feed-head__total" id="lostTotal">共 3 条</span></div>
+          <div class="lost-toolbar">
+            <div class="filter-chips" role="group" aria-label="按处理状态筛选">
+              <button class="filter-chip is-active" type="button" data-lost-filter="all" aria-pressed="true">全部<span class="filter-chip__count">3</span></button>
+              <button class="filter-chip" type="button" data-lost-filter="pending" aria-pressed="false">待处理<span class="filter-chip__count">2</span></button>
+              <button class="filter-chip" type="button" data-lost-filter="resolved" aria-pressed="false">已找到<span class="filter-chip__count">1</span></button>
+            </div>
+            <span class="lost-toolbar__count" id="lostVisible" role="status" aria-live="polite"></span>
+          </div>
+          <div class="lost-list" id="lostList"></div>
+<div class="empty-state" id="lostEmpty" hidden><span class="empty-state__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v11H4z"/><path d="M8 8V6.5A2.5 2.5 0 0110.5 4h3A2.5 2.5 0 0116 6.5V8"/><path d="M4 13h16"/></svg></span><h3 id="lostEmptyTitle">暂无符合条件的记录</h3><p id="lostEmptyDesc">可以切换其他状态查看，或发布一条新的失物 / 招领信息。</p><button class="btn btn--ghost" id="lostEmptyReset" type="button" hidden>查看全部信息</button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__main">
+      <div>
+        <a class="footer__brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2L12 4.5l9.5 4.7L12 13.9 2.5 9.2z"/><path d="M6.6 11.3v4.4c0 1.6 2.5 3 5.4 3s5.4-1.4 5.4-3v-4.4"/><path d="M21.5 9.2v5.2"/></svg></span><strong>校园综合网站</strong></a>
+        <p class="footer__desc">汇聚校园资讯、社团风采与互动服务，让信息触手可及。本站为 Web 前端开发技术课程教学演示项目，所有内容与数据均为虚构。</p>
+      </div>
+      <div><h3 class="footer__heading">快速链接</h3><div class="footer__links"><a href="news.html">新闻资讯</a><a href="clubs.html">社团风采</a><a href="index.html">首页</a></div></div>
+      <div><h3 class="footer__heading">互动与入口</h3><div class="footer__links"><a href="lost-found.html">失物招领</a><a href="students.html">学生信息管理</a><a href="personal/index.html">个人中心</a></div></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-current-year>2026</span> 校园综合网站 · Web 前端开发技术课程项目（演示站点）</span><span>纯前端实现 · 数据仅保存在本机浏览器</span></div>
+  </div>
+</footer>
+<button class="back-to-top" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+  <script src="js/common.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>

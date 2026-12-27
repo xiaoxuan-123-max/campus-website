@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="学生信息管理演示：表单录入与校验、表格展示、本地增删改查与持久化。">
+  <meta name="theme-color" content="#2E6FB7">
+  <title>学生信息管理 | 校园综合网站</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="students">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="校园综合网站 · 返回首页">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2L12 4.5l9.5 4.7L12 13.9 2.5 9.2z"/><path d="M6.6 11.3v4.4c0 1.6 2.5 3 5.4 3s5.4-1.4 5.4-3v-4.4"/><path d="M21.5 9.2v5.2"/></svg></span>
+      <span class="brand__text"><strong>校园综合网站</strong><small>CAMPUS PORTAL</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="打开主导航" aria-expanded="false" aria-controls="primaryNav"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a class="nav-link" data-nav="home" href="index.html">首页</a></li>
+        <li><a class="nav-link" data-nav="news" href="news.html">新闻资讯</a></li>
+        <li><a class="nav-link" data-nav="clubs" href="clubs.html">社团风采</a></li>
+        <li><a class="nav-link" data-nav="lost-found" href="lost-found.html">失物招领</a></li>
+        <li><a class="nav-link" data-nav="students" href="students.html" aria-current="page">学生信息管理</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="index.html">首页</a><span class="breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">学生信息管理</span></nav>
+      <h1>学生信息管理</h1>
+      <p>教师端表单录入 + 表格展示 + 本地数据增删改查，修改结果即时保存到当前浏览器。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="students-layout">
+        <section class="panel student-form-panel" id="studentFormPanel" aria-labelledby="studentFormTitle">
+          <div class="panel__head"><h2 id="studentFormTitle">新增学生</h2><span class="demo-pill">表单录入</span></div>
+          <form id="studentForm" class="student-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="studentId">学号 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="studentId" name="studentId" type="text" inputmode="numeric" maxlength="12" placeholder="如 2024010107（8—12 位数字）" autocomplete="off">
+              <p class="field-error" data-error-for="studentId" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="studentName">姓名 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="studentName" name="name" type="text" maxlength="20" placeholder="请输入学生姓名" autocomplete="off">
+              <p class="field-error" data-error-for="name" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="studentGender">性别 <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="studentGender" name="gender"><option value="" selected>请选择</option><option value="男">男</option><option value="女">女</option></select>
+              <p class="field-error" data-error-for="gender" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="studentMajor">专业班级 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="studentMajor" name="majorClass" type="text" maxlength="30" placeholder="如：计科2401班" autocomplete="off">
+              <p class="field-error" data-error-for="majorClass" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="studentPhone">联系电话 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="studentPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="off">
+              <p class="field-error" data-error-for="phone" aria-live="polite"></p>
+            </div>
+            <div class="form-actions"><button class="btn btn--primary" id="studentSubmitBtn" type="submit">保存录入</button><button class="btn btn--ghost" type="button" data-student-cancel hidden>取消编辑</button><button class="btn btn--ghost" type="button" data-student-reset>重置</button></div>
+            <p class="form-note" id="studentModeHint">学号录入后不可重复，所有字段均为必填项。</p>
+          </form>
+        </section>
+        <section class="panel student-table-panel" aria-labelledby="studentTableTitle">
+          <div class="table-head"><div><h2 id="studentTableTitle">学生信息表</h2><p>以下为本地演示数据，仅保存在当前浏览器</p></div><span class="demo-pill" id="studentCount" role="status" aria-live="polite">共 6 人 · 本地演示数据</span></div>
+          <p class="table-swipe-hint" aria-hidden="true">← 左右滑动查看完整表格 → 操作列在右侧</p>
+          <div class="table-wrap">
+            <table class="student-table">
+              <caption class="sr-only">学生信息表，包含学号、姓名、性别、专业班级、联系电话和操作列</caption>
+              <thead><tr><th scope="col">学号</th><th scope="col">姓名</th><th scope="col">性别</th><th scope="col">专业班级</th><th scope="col">联系电话</th><th scope="col">操作</th></tr></thead>
+              <tbody id="studentBody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span id="studentFootInfo">显示全部 6 条记录 · 按学号升序</span><span id="studentFootHint">增 / 删 / 改后即时刷新</span></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__main">
+      <div>
+        <a class="footer__brand" href="index.html"><span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2L12 4.5l9.5 4.7L12 13.9 2.5 9.2z"/><path d="M6.6 11.3v4.4c0 1.6 2.5 3 5.4 3s5.4-1.4 5.4-3v-4.4"/><path d="M21.5 9.2v5.2"/></svg></span><strong>校园综合网站</strong></a>
+        <p class="footer__desc">汇聚校园资讯、社团风采与互动服务，让信息触手可及。本站为 Web 前端开发技术课程教学演示项目，所有内容与数据均为虚构。</p>
+      </div>
+      <div><h3 class="footer__heading">快速链接</h3><div class="footer__links"><a href="news.html">新闻资讯</a><a href="clubs.html">社团风采</a><a href="index.html">首页</a></div></div>
+      <div><h3 class="footer__heading">互动与入口</h3><div class="footer__links"><a href="lost-found.html">失物招领</a><a href="students.html">学生信息管理</a><a href="personal/index.html">个人中心</a></div></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-current-year>2026</span> 校园综合网站 · Web 前端开发技术课程项目（演示站点）</span><span>纯前端实现 · 数据仅保存在本机浏览器</span></div>
+  </div>
+</footer>
+<button class="back-to-top" type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+  <script src="js/common.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>
