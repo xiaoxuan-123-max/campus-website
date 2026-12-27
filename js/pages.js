@@ -279,9 +279,9 @@
     members: [
       {
         id: 'huangdingchao', name: '黄定超', initial: '黄', tone: 'blue', className: '24计科1班',
-        role: '组长 · 新闻资讯页负责人', pageName: '新闻资讯页', pageHref: '../news.html',
-        publicTask: '代码命名与注释规范检查', tags: ['组长', '新闻资讯'],
-        duty: '统筹项目进度与团队协作，牵头新闻资讯页的需求拆解与交互设计，同时负责全组代码命名与注释规范检查，保障各成员交付的代码风格统一、结构清晰。',
+        role: '组员 · 新闻资讯页负责人', pageName: '新闻资讯页', pageHref: '../news.html',
+        publicTask: '代码命名与注释规范检查', tags: ['新闻资讯', '规范检查'],
+        duty: '负责新闻资讯页的需求拆解与交互设计，同时牵头全组代码命名与注释规范检查，保障各成员交付的代码风格统一、结构清晰。',
         moduleDesc: '分类标签筛选、关键词实时搜索、资讯卡片详情展开与空状态反馈。'
       },
       {
@@ -293,9 +293,9 @@
       },
       {
         id: 'huangyuxuan', name: '黄钰宣', initial: '黄', tone: 'violet', className: '24计科1班',
-        role: '组员 · 社团风采页负责人', pageName: '社团风采页', pageHref: '../clubs.html',
-        publicTask: 'common.css（CSS 变量 / 公共导航 / 页脚）', tags: ['社团风采', '公共样式'],
-        duty: '负责社团风采页的分类筛选、卡片网格与详情弹层实现，同时维护公共样式表 common.css，沉淀颜色、圆角、间距等设计令牌以及全站统一的页头、导航与页脚。',
+        role: '组长 · 社团风采页负责人', pageName: '社团风采页', pageHref: '../clubs.html',
+        publicTask: 'common.css（CSS 变量 / 公共导航 / 页脚）', tags: ['组长', '社团风采', '公共样式'],
+        duty: '作为组长统筹项目进度、团队分工与交付整合；负责社团风采页的分类筛选、卡片网格与详情弹层实现，同时维护公共样式表 common.css，沉淀颜色、圆角、间距等设计令牌以及全站统一的页头、导航与页脚。',
         moduleDesc: '社团分类筛选、社团名片、活动照片展示、可访问的详情弹层。'
       },
       {
